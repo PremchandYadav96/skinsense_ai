@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             // Fetch request to the backend
-            fetch("http://127.0.0.1:5000/login", {
+            fetch("/login", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -115,7 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
             loadingSection.style.display = "block";
             resultsSection.style.display = "none";
 
-            fetch("http://127.0.0.1:5000/analyze", {
+            fetch("/analyze", {
                     method: "POST",
                     body: formData,
                 })
