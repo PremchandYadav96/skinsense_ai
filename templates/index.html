@@ -10,12 +10,142 @@
 <body>
     <!-- Login Page -->
     <div class="login-container" id="loginPage">
-        <!-- Your existing login HTML content -->
+        <div class="login-left-panel">
+            <h1 class="app-name">SkinSense AI</h1>
+            <p class="app-tagline">Your personal AI-powered skin health assistant. Get instant insights into your skin's condition.</p>
+            <ul class="features">
+                <li><i class="fas fa-camera"></i> Snap a photo for analysis</li>
+                <li><i class="fas fa-chart-line"></i> Track your skin's progress</li>
+                <li><i class="fas fa-lightbulb"></i> Get personalized recommendations</li>
+            </ul>
+        </div>
+        <div class="login-right-panel">
+            <div class="login-header">
+                <h2>Welcome Back!</h2>
+                <p>Sign in to continue to your dashboard.</p>
+            </div>
+            <form id="loginForm">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="email" placeholder="Username (use 'admin')" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Password (use '1234')" required>
+                </div>
+                <div class="remember-forgot">
+                    <label class="remember">
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#" class="forgot">Forgot password?</a>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+            <div class="separator">or</div>
+            <div class="social-login">
+                <a href="#" class="social-btn google"><i class="fab fa-google"></i></a>
+                <a href="#" class="social-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-btn apple"><i class="fab fa-apple"></i></a>
+            </div>
+            <p class="signup-link">Don't have an account? <a href="#">Sign up</a></p>
+        </div>
     </div>
 
     <!-- Dashboard Page -->
     <div class="dashboard-container" id="dashboardPage">
-        <!-- Your existing dashboard HTML content -->
+        <div class="container">
+            <aside class="sidebar">
+                <div class="logo">
+                    <h1><i class="fas fa-spa"></i> <span>SkinSense AI</span></h1>
+                </div>
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="User Avatar">
+                    </div>
+                    <h3 class="user-name">Admin User</h3>
+                    <p class="user-email">admin@skinsense.ai</p>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item active"><i class="fas fa-th-large"></i> <span>Dashboard</span></li>
+                    <li class="nav-item"><i class="fas fa-history"></i> <span>History</span></li>
+                    <li class="nav-item"><i class="fas fa-user"></i> <span>Profile</span></li>
+                    <li class="nav-item"><i class="fas fa-cog"></i> <span>Settings</span></li>
+                </ul>
+                <div class="logout">
+                    <a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+                </div>
+            </aside>
+            <main class="main-content">
+                <header class="header">
+                    <h2 class="page-title">Dashboard</h2>
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                </header>
+                <section class="upload-section">
+                    <h3 class="upload-title">Analyze Your Skin</h3>
+                    <p class="upload-description">Upload a clear, well-lit photo of your face to get a detailed analysis of your skin's health.</p>
+                    <div class="upload-container">
+                        <div class="upload-area">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p class="upload-text">Click to upload or drag and drop</p>
+                            <p class="upload-subtext">PNG, JPG, or JPEG</p>
+                            <img class="upload-preview" src="#" alt="Image Preview">
+                        </div>
+                        <div class="button-group">
+                            <button class="upload-btn" disabled><i class="fas fa-microscope"></i> Analyze Skin</button>
+                        </div>
+                    </div>
+                </section>
+                <section class="loading">
+                    <div class="loading-spinner"></div>
+                    <p class="loading-text">Analyzing your skin... this may take a moment.</p>
+                </section>
+                <section class="results-section">
+                    <h3 class="results-title">Your Analysis Results</h3>
+                    <div class="results-container">
+                        <div class="skin-image-result">
+                            <img src="" alt="Analyzed Skin Image">
+                        </div>
+                        <div class="skin-details">
+                            <div class="skin-type-container">
+                                <h4 class="skin-type"></h4>
+                            </div>
+                            <div class="skin-score">
+                                <div class="score-circle"></div>
+                            </div>
+                            <div class="skin-properties">
+                                <div class="property">
+                                    <div id="hydration-value" class="property-value"></div>
+                                    <div class="property-label">Hydration</div>
+                                </div>
+                                <div class="property">
+                                    <div id="evenness-value" class="property-value"></div>
+                                    <div class="property-label">Evenness</div>
+                                </div>
+                                <div class="property">
+                                    <div id="pores-value" class="property-value"></div>
+                                    <div class="property-label">Pores</div>
+                                </div>
+                                <div class="property">
+                                    <div id="smoothness-value" class="property-value"></div>
+                                    <div class="property-label">Smoothness</div>
+                                </div>
+                                <div class="property">
+                                    <div id="redness-value" class="property-value"></div>
+                                    <div class="property-label">Redness</div>
+                                </div>
+                                <div class="property">
+                                    <div id="spots-value" class="property-value"></div>
+                                    <div class="property-label">Spots</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
     </div>
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>

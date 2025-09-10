@@ -1,0 +1,9 @@
+# Log files
+flask_app.log
+
+# VSCode settings
+.vscode/
+
+# Python cache
+__pycache__/
+*.pyc
